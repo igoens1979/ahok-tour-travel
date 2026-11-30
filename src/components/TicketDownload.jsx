@@ -33,8 +33,6 @@ async function generateTravelTicketPDF(booking) {
   const count = Math.max(1, Number(booking.count) || 1);
   const schedule = booking.schedule || "";
   const price = booking.price;
-  // debug
-  console.log("PDF date value:", booking.date);
   const extra = Number(booking.extraBaggage) || 0;
   const priceText = price ? `Rp ${price.toLocaleString("id-ID")} / orang` : "Chat Admin 24 Jam";
   const totalNum = (price ? price * count : 0) + extra;
