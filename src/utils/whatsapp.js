@@ -1,14 +1,16 @@
 // Ganti dengan nomor WhatsApp admin yang aktif (format 628xxxxxxxxxx)
 export const WHATSAPP_NUMBER = "6281334987505";
 
-export const generateTravelWALink = (origin, destination, price, schedule, bookingCode, extraBaggage) => {
+export const generateTravelWALink = (origin, destination, price, schedule, bookingCode, extraBaggage, date) => {
   const priceText = price
     ? `Rp ${price.toLocaleString("id-ID")} / orang`
     : "Chat Admin 24 Jam";
   const extraText = extraBaggage ? `Rp ${Number(extraBaggage).toLocaleString("id-ID")}` : "-";
+  const dateText = date || "-";
   const codeLine = bookingCode ? `- *Kode Booking:* ${bookingCode}\n` : "";
   const text = `Halo Admin AHOK Tour & Travel, saya ingin pesan tiket travel:
 
+- *Tanggal:* ${dateText}
 - *Rute:* ${origin} -> ${destination}
 - *Jadwal:* ${schedule}
 - *Harga:* ${priceText}

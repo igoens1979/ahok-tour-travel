@@ -13,7 +13,7 @@ export default function TravelSearch() {
   const [bookingCode, setBookingCode] = useState("");
 
   const [showForm, setShowForm] = useState(false);
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState(() => ({
     name: "",
     phone: "",
     count: 1,
@@ -24,7 +24,8 @@ export default function TravelSearch() {
     confirmedPrice: "",
     price: "",
     extraBaggage: "",
-  });
+    date: new Date().toISOString().slice(0, 10),
+  }));
 
   const [adminMode, setAdminMode] = useState(
     () => (typeof window !== "undefined" ? localStorage.getItem("ahok_admin") === "1" : false)
@@ -322,6 +323,18 @@ export default function TravelSearch() {
                       className="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-900"
                     />
                   </div>
+                  <div>
+                    <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">
+                      Tanggal Keberangkatan
+                    </label>
+                    <input
+                      type="date"
+                      required
+                      value={formData.date}
+                      onChange={(e) => setFormData({ ...formData, date: e.target.value })}
+                      className="w-full h-9 px-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-900"
+                    />
+                  </div>
                   {!result?.price && (
                     <>
                       <div>
@@ -402,6 +415,7 @@ export default function TravelSearch() {
                       schedule: finalSchedule,
                       price: finalPrice,
                       extraBaggage: formData.extraBaggage,
+                      date: formData.date,
                     })}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -432,6 +446,7 @@ export default function TravelSearch() {
                             schedule: finalSchedule,
                             price: finalPrice,
                             extraBaggage: formData.extraBaggage,
+                            date: formData.date,
                           })
                         );
                       } catch {
