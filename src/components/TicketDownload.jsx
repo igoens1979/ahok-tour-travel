@@ -1,5 +1,12 @@
 import { useState, useEffect, useRef } from "react";
 
+function fmtDate(d) {
+  if (!d) return "-";
+  const m = String(d).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (m) return `${m[3]}-${m[2]}-${m[1]}`;
+  return String(d);
+}
+
 function getAdminMode() {
   if (typeof window === "undefined") return false;
   return localStorage.getItem("ahok_admin") === "1";
@@ -75,7 +82,7 @@ async function generateTravelTicketPDF(booking) {
 
   const rows = [
     ["Kode Booking", code],
-    ["Tanggal", booking.date || new Date().toISOString().slice(0, 10)],
+    ["Tanggal", fmtDate(booking.date || new Date().toISOString().slice(0, 10))],
     ["Nama Penumpang", name],
     ["No Tlp / WA", booking.phone || "-"],
     ["Jumlah", `${count} orang`],
@@ -190,7 +197,7 @@ async function generatePackageTicketPDF(booking) {
 
   const rows = [
     ["Kode Booking", code],
-    ["Tanggal", booking.date || new Date().toISOString().slice(0, 10)],
+    ["Tanggal", fmtDate(booking.date || new Date().toISOString().slice(0, 10))],
     ["Jam", booking.time || "-"],
     ["Rute", booking.route || "-"],
     ["Nama Pengirim", booking.name || "-"],
