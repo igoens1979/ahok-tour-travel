@@ -75,7 +75,7 @@ async function generateTravelTicketPDF(booking) {
 
   const rows = [
     ["Kode Booking", code],
-    ["Tanggal", booking.date || "-"],
+    ["Tanggal", booking.date || new Date().toISOString().slice(0, 10)],
     ["Nama Penumpang", name],
     ["No Tlp / WA", booking.phone || "-"],
     ["Jumlah", `${count} orang`],
@@ -190,7 +190,7 @@ async function generatePackageTicketPDF(booking) {
 
   const rows = [
     ["Kode Booking", code],
-    ["Tanggal", booking.date || "-"],
+    ["Tanggal", booking.date || new Date().toISOString().slice(0, 10)],
     ["Jam", booking.time || "-"],
     ["Rute", booking.route || "-"],
     ["Nama Pengirim", booking.name || "-"],
