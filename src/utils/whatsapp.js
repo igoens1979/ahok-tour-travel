@@ -10,11 +10,11 @@ export const generateTravelWALink = (origin, destination, price, schedule, booki
   const codeLine = bookingCode ? `- *Kode Booking:* ${bookingCode}\n` : "";
   const text = `Halo Admin AHOK Tour & Travel, saya ingin pesan tiket travel:
 
-- *Tanggal:* ${dateText}
-- *Rute:* ${origin} -> ${destination}
-- *Jadwal:* ${schedule}
-- *Harga:* ${priceText}
-- *Biaya Tambahan LB/Over Bagasi:* ${extraText}
+📅 *Tanggal:* ${dateText}
+🛣️ *Rute:* ${origin} -> ${destination}
+⏰ *Jadwal:* ${schedule}
+💰 *Harga:* ${priceText}
+🧳 *Biaya Tambahan LB/Over Bagasi:* ${extraText}
 ${codeLine}
 Mohon info ketersediaan kursi untuk rute ini. Terima kasih.`;
 
@@ -26,19 +26,21 @@ export const generateBookingWALink = (data) => {
     ? `Rp ${data.price.toLocaleString("id-ID")} / orang`
     : "Chat Admin 24 Jam";
   const extraText = data.extraBaggage ? `Rp ${Number(data.extraBaggage).toLocaleString("id-ID")}` : "-";
-  const codeLine = data.bookingCode ? `- *Kode Booking:* ${data.bookingCode}\n` : "";
+  const codeLine = data.bookingCode ? `🎫 *Kode Booking:* ${data.bookingCode}\n` : "";
+  const dateText = data.date || "-";
   const text = `Halo Admin AHOK Tour & Travel, saya ingin melakukan pemesanan travel:
 
-- *Rute:* ${data.origin} -> ${data.destination}
-- *Jadwal:* ${data.schedule}
-- *Nama:* ${data.name}
-- *No Tlp/WA:* ${data.phone}
-- *Jumlah Penumpang:* ${data.count} orang
-- *Alamat Jemput:* ${data.pickup}
-- *Alamat Tujuan:* ${data.destinationAddr}
-- *Harga:* ${priceText}
-- *Biaya Tambahan LB/Over Bagasi:* ${extraText}
-- *Metode Pembayaran:* ${data.paymentMethod}
+📅 *Tanggal:* ${dateText}
+🛣️ *Rute:* ${data.origin} -> ${data.destination}
+⏰ *Jadwal:* ${data.schedule}
+👤 *Nama:* ${data.name}
+📞 *No Tlp/WA:* ${data.phone}
+👥 *Jumlah Penumpang:* ${data.count} orang
+📍 *Alamat Jemput:* ${data.pickup}
+🏁 *Alamat Tujuan:* ${data.destinationAddr}
+💰 *Harga:* ${priceText}
+🧳 *Biaya Tambahan LB/Over Bagasi:* ${extraText}
+💳 *Metode Pembayaran:* ${data.paymentMethod}
 ${codeLine}
 Mohon konfirmasi ketersediaan kursi dan pembayaran. Terima kasih.`;
 
